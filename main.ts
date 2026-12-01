@@ -23,7 +23,7 @@ const cl=(q)=>{const a=[];for(let r=q.r1;r<=q.r2;r++)for(let c=q.c1;c<=q.c2;c++)
 const ns=(a)=>{const o=[];for(const v of a){if(IR(v)){for(const w of cl(v)){if(X(w))return w;if(typeof w=='number')o.push(w)}}else{const w=nu(v);if(X(w))return w;o.push(w)}}return o};
 const wl=(v)=>X(v)?v:Math.trunc(v),ct=(a,l,h)=>a.length>=l&&a.length<=h,Z=(x)=>x.reduce((p,v)=>p+v,0),AG=(a,f)=>{const x=ns(a);return X(x)?x:f(x)};
 const fd=(v,a,t)=>{let k=-1;for(let j=0;j<a.length;j++){const x=a[j];if(!sm(x,v))continue;const o=cm(x,v);if(t==0){if(o==0)return j}else if(t==1?o<=0:o>=0)k=j;else break}return k};
-const sd=(a,l)=>{if(!ct(a,1,2))return E0;const t=tx(DR(a[0]));if(X(t))return t;const n=a.length==2?wl(nu(DR(a[1]))):1;if(X(n))return n;if(n<0)return E0;return l?t.slice(0,n):n==0?'':t.slice(-n)};
+const sd=(a,l)=>{if(!ct(a,1,2))return E0;const t=tx(DR(a[0]));if(X(t))return t;const n=a.length==2?wl(nu(DR(a[1]))):1;if(X(n))return n;if(n<0)return E0;return l?t.slice(0,n):n?t.slice(-n):''};
 const pt=(a,k)=>{if(a.length!=1)return E0;let n=nu(DR(a[0]));if(X(n))return n;n=Math.floor(n);if(n<61||n>2958465)return U0;const d=new Date((n-25569)*864e5);return[d.getUTCFullYear(),d.getUTCMonth()+1,d.getUTCDate()][k]};
 const H={__proto__:null,
 SUM:(a)=>AG(a,x=>F(Z(x))),
